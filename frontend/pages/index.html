@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMeds - Medicine Availability Checking System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-capsule-pill me-2"></i>QuickMeds
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicines.html">Medicines</a></li>
+          <li class="nav-item"><a class="nav-link" href="stores.html">Stores</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div id="navAuthArea" class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+          <a class="btn btn-outline-light btn-sm px-3" href="login.html">Login</a>
+          <a class="btn btn-light text-primary fw-semibold btn-sm px-3" href="register.html">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <p class="text-primary fw-semibold small mb-2">
+              <i class="bi bi-geo-alt me-1"></i>Nanded, Maharashtra
+            </p>
+            <h1 class="h2 fw-bold text-dark mb-3">Find Medicines. Compare Stores. Save Time.</h1>
+            <p class="text-secondary mb-4">QuickMeds helps you check which nearby physical medical stores have your required medicine in stock and compare available quantities before visiting.</p>
+
+            <form id="homeSearchForm" class="position-relative mb-2" autocomplete="off">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="bi bi-search text-muted"></i>
+                </span>
+                <input id="homeMedicineSearch" type="text" class="form-control border-start-0 border-end-0" placeholder="Search medicine name (e.g., Paracetamol, ORS)">
+                <button id="homeClearSearch" type="button" class="btn bg-white border-top border-bottom text-muted d-none" aria-label="Clear search">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+                <button type="submit" class="btn btn-primary px-4">Search</button>
+              </div>
+              <div id="homeSearchSuggestions" class="list-group search-suggestions shadow-sm d-none"></div>
+            </form>
+
+            <div id="homeNoMatch" class="alert alert-warning py-2 px-3 small d-none mb-2" role="alert">
+              No matching medicine found in sample data. Press Search to browse all medicines.
+            </div>
+
+            <div id="recentSearchesContainer" class="d-flex flex-wrap align-items-center gap-2 mt-2 d-none">
+              <span class="small text-muted">Recent:</span>
+              <div id="recentSearchesList" class="d-flex flex-wrap gap-1"></div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mb-4">
+              <span class="small text-muted">Popular:</span>
+              <a href="medicines.html?search=Paracetamol" class="badge text-bg-light border text-decoration-none fw-normal">Paracetamol 500mg</a>
+              <a href="medicines.html?search=Cetirizine" class="badge text-bg-light border text-decoration-none fw-normal">Cetirizine 10mg</a>
+              <a href="medicines.html?search=Pantoprazole" class="badge text-bg-light border text-decoration-none fw-normal">Pantoprazole 40mg</a>
+              <a href="medicines.html?search=ORS" class="badge text-bg-light border text-decoration-none fw-normal">ORS Sachets</a>
+            </div>
+
+            <a class="btn btn-outline-primary" href="medicines.html">Explore Medicines</a>
+          </div>
+
+          <div class="col-lg-5">
+            <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=900&q=80" class="hero-image" alt="Local pharmacy counter">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medicine Categories -->
+    <section class="section-alt py-5">
+      <div class="container">
+        <h2 class="h5 fw-bold mb-3">Medicine Categories</h2>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html?search=Paracetamol" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-capsule text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">Pain Relief</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html?search=Paracetamol" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-thermometer-half text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">Fever &amp; Cold</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html?search=Cetirizine" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-shield-plus text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">Allergy</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html?search=Pantoprazole" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-heart-pulse text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">Digestive Care</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html?search=ORS" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-bandaid text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">First Aid</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="medicines.html" class="category-tile d-block p-3 text-center text-decoration-none text-dark h-100">
+              <i class="bi bi-hospital text-primary fs-4 d-block mb-2"></i>
+              <span class="small fw-semibold">General Healthcare</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Medicines -->
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Featured Medicines</h2>
+            <p class="small text-muted mb-0">Sample availability data for demonstration.</p>
+          </div>
+          <a href="medicines.html" class="small text-decoration-none fw-semibold">View All Medicines &rarr;</a>
+        </div>
+
+        <div id="homeFeaturedMedicines" class="row g-3">
+          <div class="col-12 text-center text-muted small py-3">Loading featured medicines...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How QuickMeds Works -->
+    <section class="section-alt py-5">
+      <div class="container">
+        <h2 class="h5 fw-bold mb-4">How QuickMeds Works</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="d-flex align-items-start gap-3">
+              <span class="badge bg-primary rounded-circle p-2"><i class="bi bi-search"></i></span>
+              <div>
+                <h3 class="h6 fw-bold mb-1">1. Search for a medicine</h3>
+                <p class="small text-secondary mb-0">Enter the medicine name to see which stores list it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-start gap-3">
+              <span class="badge bg-primary rounded-circle p-2"><i class="bi bi-bar-chart-line"></i></span>
+              <div>
+                <h3 class="h6 fw-bold mb-1">2. Compare availability across stores</h3>
+                <p class="small text-secondary mb-0">Check sample stock quantities across nearby Nanded medical stores.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-start gap-3">
+              <span class="badge bg-primary rounded-circle p-2"><i class="bi bi-telephone"></i></span>
+              <div>
+                <h3 class="h6 fw-bold mb-1">3. Contact the store to confirm stock</h3>
+                <p class="small text-secondary mb-0">Use the store address and contact details before visiting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nearby Medical Stores -->
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Nearby Medical Stores</h2>
+            <p class="small text-muted mb-0">Sample medical stores in Nanded (demonstration data).</p>
+          </div>
+          <a href="stores.html" class="small text-decoration-none fw-semibold">All Stores &rarr;</a>
+        </div>
+
+        <div id="homeFeaturedStores" class="row g-3">
+          <div class="col-12 text-center text-muted small py-3">Loading nearby medical stores...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why QuickMeds -->
+    <section class="section-alt py-5">
+      <div class="container">
+        <h2 class="h5 fw-bold mb-4">Why QuickMeds</h2>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold mb-1"><i class="bi bi-bar-chart text-primary me-2"></i>Compare stock across stores</h3>
+            <p class="small text-secondary mb-0">See which store has higher stock for a medicine.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold mb-1"><i class="bi bi-clock text-primary me-2"></i>Save time</h3>
+            <p class="small text-secondary mb-0">Check availability before travelling to a store.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold mb-1"><i class="bi bi-geo-alt text-primary me-2"></i>Find store details</h3>
+            <p class="small text-secondary mb-0">View store addresses and contact numbers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <h3 class="h6 fw-bold mb-1"><i class="bi bi-box-seam text-primary me-2"></i>Check medicine quantities</h3>
+            <p class="small text-secondary mb-0">Clear Available, Limited, and Out of Stock labels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white pt-4 pb-3 mt-auto">
+    <div class="container">
+      <div class="row g-4 pb-3 border-bottom border-white border-opacity-25">
+        <div class="col-md-4">
+          <div class="fw-bold fs-5 mb-2"><i class="bi bi-capsule-pill me-2"></i>QuickMeds</div>
+          <p class="small mb-0 text-white-50">Medicine Availability Checking System for nearby physical medical stores in Nanded, Maharashtra. Sample data is used for demonstration.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h3 class="h6 fw-bold mb-2">Navigation</h3>
+          <ul class="list-unstyled small mb-0 d-grid gap-1">
+            <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="medicines.html" class="text-white text-decoration-none">Medicines</a></li>
+            <li><a href="stores.html" class="text-white text-decoration-none">Stores</a></li>
+            <li><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+            <li><a href="login.html" class="text-white text-decoration-none">Login</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6 fw-bold mb-2">Categories</h3>
+          <ul class="list-unstyled small mb-0 d-grid gap-1">
+            <li><a href="medicines.html?search=Paracetamol" class="text-white text-decoration-none">Pain Relief &amp; Fever</a></li>
+            <li><a href="medicines.html?search=Cetirizine" class="text-white text-decoration-none">Allergy</a></li>
+            <li><a href="medicines.html?search=Pantoprazole" class="text-white text-decoration-none">Digestive Care</a></li>
+            <li><a href="medicines.html?search=ORS" class="text-white text-decoration-none">First Aid</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h3 class="h6 fw-bold mb-2">Location</h3>
+          <p class="small mb-1">Nanded, Maharashtra</p>
+          <p class="small mb-0 text-white-50">Demonstration Project</p>
+        </div>
+      </div>
+      <div class="text-center small pt-3">
+        QuickMeds &copy; 2026 | Medicine Availability Checking System
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>
